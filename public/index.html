@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>blago</title><link rel="stylesheet" href="/styles.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="/blago-logo.svg" alt="BLAGO BAR"></div>
+    <nav>
+      <button class="nav active" data-page="pos">Касса</button>
+      <button class="nav" data-page="bar">Экран бара <span id="bar-count" class="count">0</span></button>
+      <button class="nav" data-page="orders">Заказы</button>
+      <button class="nav" data-page="menu">Меню</button>
+    </nav>
+    <div class="side-bottom"><span class="dot"></span> Локальный сервер</div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow" id="page-eyebrow">ПРОДАЖИ</div><h1 id="page-title">Касса</h1></div><div class="header-right"><span id="clock"></span><a class="backup" href="/api/backup">Скачать резервную копию</a></div></header>
+    <section id="page-pos" class="page active">
+      <div class="pos-layout">
+        <div class="catalog">
+          <div class="section-head"><h2>Меню</h2><div id="category-tabs" class="tabs"></div></div>
+          <div id="product-grid" class="product-grid"></div>
+        </div>
+        <aside class="cart-panel">
+          <div class="cart-title"><h2>Текущий заказ</h2><button id="clear-cart" class="quiet">Очистить</button></div>
+          <div id="cart-items" class="cart-items"><div class="empty">Добавьте товары из меню</div></div>
+          <div class="cart-options">
+            <label>Тип заказа<select id="order-type"><option>С собой</option><option>В заведении</option></select></label>
+            <label>Столик<input id="table-name" placeholder="Например, 4" /></label>
+            <label>Комментарий к заказу<input id="order-comment" placeholder="Необязательно" /></label>
+          </div>
+          <div class="checkout"><div class="total-line"><span>Итого</span><strong id="cart-total">0 ₽</strong></div><button id="send-order" class="primary wide" disabled>Перейти к оплате</button></div>
+        </aside>
+      </div>
+    </section>
+    <section id="page-bar" class="page"><div class="toolbar"><div class="tabs" id="bar-tabs"><button class="tab active" data-status="active">Активные</button><button class="tab" data-status="Готов">Готовы</button><button class="tab" data-status="Выдан">Выданы</button></div></div><div id="bar-orders" class="order-grid"></div></section>
+    <section id="page-orders" class="page"><div class="toolbar"><input id="order-search" class="search" placeholder="Поиск по номеру заказа"><select id="order-filter"><option value="all">Все статусы</option><option>Новый</option><option>Готовится</option><option>Готов</option><option>Выдан</option><option>Отменён</option></select></div><div class="table-wrap"><table><thead><tr><th>Заказ</th><th>Время</th><th>Состав</th><th>Тип</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="orders-table"></tbody></table></div></section>
+    <section id="page-menu" class="page"><div class="menu-columns"><div class="menu-card"><div class="section-head"><h2>Товары</h2><button id="add-product" class="primary">Добавить товар</button></div><div id="menu-products"></div></div><div class="menu-card"><div class="section-head"><h2>Дополнения</h2><button id="add-modifier" class="primary">Добавить</button></div><div id="menu-modifiers"></div><div class="section-head category-head"><h2>Категории</h2><button id="add-category" class="quiet">+ Категория</button></div><div id="menu-categories"></div></div></div></section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" class="quiet">Закрыть</button></div><div id="modal-body"></div><div id="modal-actions" class="modal-actions"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body></html>
