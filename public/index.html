@@ -14,7 +14,19 @@
       <button class="nav" data-page="orders">Заказы</button>
       <button class="nav" data-page="menu">Меню</button>
     </nav>
-    <div class="side-bottom"><span class="dot"></span> Локальный сервер</div>
+   <div class="side-bottom">
+  <button
+    type="button"
+    id="sidebar-toggle"
+    class="sidebar-toggle"
+    aria-label="Свернуть меню"
+    aria-expanded="true"
+    title="Свернуть меню"
+  >
+    <span class="toggle-icon">‹</span>
+    <span class="toggle-text">Свернуть меню</span>
+  </button>
+</div>
   </aside>
   <main>
     <header><div><div class="eyebrow" id="page-eyebrow">ПРОДАЖИ</div><h1 id="page-title">Касса</h1></div><div class="header-right"><span id="clock"></span><a class="backup" href="/api/backup">Скачать резервную копию</a></div></header>
